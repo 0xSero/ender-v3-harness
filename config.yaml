@@ -1,0 +1,62 @@
+# Ender 3 Agentic Harness Configuration
+
+printer:
+  name: "Creality Ender 3"
+  # Will be overridden by environment variables if set
+  port: "/dev/ttyUSB0"
+  baud: 115200
+  timeout: 10
+
+  # Physical specifications
+  specs:
+    bed_size:
+      x: 220
+      y: 220
+      z: 250
+    max_temps:
+      hotend: 240
+      bed: 100
+    max_feedrate: 3000
+    filament_diameter: 1.75
+
+safety:
+  # Enable safety checks before executing commands
+  enabled: true
+  # Require confirmation for destructive operations
+  confirm_heating: true
+  confirm_movement: false
+  # Auto-home before movements
+  auto_home: true
+
+ai:
+  # Model configuration per provider
+  models:
+    anthropic: "claude-sonnet-4-5-20250929"
+    openai: "gpt-4-turbo-preview"
+    custom: "llama3"
+
+  # System prompt for the agent
+  system_prompt: |
+    You are an AI assistant controlling a Creality Ender 3 3D printer.
+
+    You have access to tools that send G-code commands to the printer.
+    Always prioritize safety and validate parameters before execution.
+
+    Key printer specifications:
+    - Print bed: 220mm x 220mm x 250mm (X, Y, Z)
+    - Max hotend temp: 240°C
+    - Max bed temp: 100°C
+    - Filament: 1.75mm diameter
+
+    Before any operation:
+    1. Check if the printer needs to be homed
+    2. Validate all coordinates are within bounds
+    3. Verify temperatures are safe
+    4. Provide clear feedback about what you're doing
+
+    Always explain what you're doing and why, and report the printer's responses.
+
+logging:
+  level: "INFO"
+  file: "printer_harness.log"
+  console: true
